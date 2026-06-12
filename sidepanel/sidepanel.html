@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gönderi Takvimi</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <div class="brand">
+        <img id="channelLogo" class="logo channel-logo" src="../icons/icon48.png" alt="">
+        <h1 class="title">Gönderi Takvimi</h1>
+      </div>
+      <div class="mode-controls">
+        <button id="editModeBtn" class="mode-btn" title="Düzenleme Modu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+          </svg>
+        </button>
+        <button id="multiSelectBtn" class="mode-btn hidden" title="Çoklu Seçim">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="calendar-navigation">
+      <button id="prevMonthBtn" class="nav-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <h2 id="currentMonth" class="month-title">Nisan 2026</h2>
+      <button id="nextMonthBtn" class="nav-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <div class="weekdays">
+      <div class="weekday">Pzt</div>
+      <div class="weekday">Sal</div>
+      <div class="weekday">Çar</div>
+      <div class="weekday">Per</div>
+      <div class="weekday">Cum</div>
+      <div class="weekday">Cmt</div>
+      <div class="weekday">Paz</div>
+    </div>
+
+    <div id="calendarGrid" class="calendar-grid"></div>
+
+    <div id="multiSelectActions" class="multi-select-actions hidden">
+      <button id="assignToSelectedBtn" class="btn-primary">
+        Seçilenlere Ata (<span id="selectedCount">0</span>)
+      </button>
+      <button id="clearSelectionBtn" class="btn-secondary">Seçimi Temizle</button>
+    </div>
+  </div>
+
+  <div id="modal" class="modal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Gönderi Türü Seç</h3>
+        <button id="closeModalBtn" class="close-btn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="detailView" class="detail-view">
+    <div class="detail-backdrop"></div>
+    <div class="detail-content">
+      <button id="closeDetailBtn" class="close-btn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="detail-date">
+        <div id="detailDay" class="detail-day">27</div>
+        <div id="detailDayName" class="detail-day-name">Pazartesi</div>
+        <div id="detailMonthYear" class="detail-month-year">Nisan 2026</div>
+      </div>
+      <div id="detailPostType" class="detail-post-type"></div>
+      <div class="detail-navigation">
+        <button id="prevDayBtn" class="nav-detail-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          Önceki Gün
+        </button>
+        <button id="nextDayBtn" class="nav-detail-btn">
+          Sonraki Gün
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

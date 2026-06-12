@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Gonderi Planlayici</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup-shell">
+    <header class="popup-header">
+      <img src="../icons/icon48.png" alt="" class="app-icon">
+      <div>
+        <h1>Gonderi Planlayici</h1>
+        <p>Kanal kontrol merkezi</p>
+      </div>
+    </header>
+
+    <button id="channelCard" class="channel-card empty" type="button">
+      <img id="channelAvatar" class="channel-avatar" src="" alt="Kanal logosu">
+      <span class="channel-meta">
+        <strong id="channelTitle">Kanal eklenmedi</strong>
+        <span id="channelHandle">Yeni kanal linki ekleyin</span>
+        <small id="channelUrlText">Community sayfasina git</small>
+      </span>
+      <span class="channel-arrow">›</span>
+    </button>
+
+    <section id="postsCta" class="posts-cta hidden">
+      <p>Bu kanalın gönderi sayfasındasın.</p>
+      <button id="openPanelBtn" class="cta-button" type="button">Hemen Gonderi Planla</button>
+    </section>
+
+    <section id="changeChannel" class="change-channel">
+      <div class="change-channel-head">
+        <label for="channelInput">Kanal Degistir</label>
+        <button id="toggleChangeBtn" class="toggle-change-btn" type="button" aria-expanded="false" title="Kanal degistir">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="input-row">
+        <input id="channelInput" type="text" placeholder="https://www.youtube.com/@kanal" autocomplete="off">
+        <button id="saveChannelBtn" type="button">Kaydet</button>
+      </div>
+      <p id="inputHint">Enter ile kaydedebilirsin.</p>
+    </section>
+
+    <div id="toast" class="toast"></div>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
